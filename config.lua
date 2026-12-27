@@ -13,7 +13,7 @@
  
 
 -- SETTINGS - You can modify these variables ----------------------------------------------------------
-UPDATE = true -- change this to 'false' if you don't want to check for new releases!
+UPDATE = false -- change this to 'false' if you don't want to check for new releases!
 
 -- default options
 OPTIONS = {

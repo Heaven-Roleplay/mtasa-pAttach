@@ -482,9 +482,13 @@ pAttach = {
                 end
 
             else
-                if not data.prevOutOfScreen then
-                    setPosition(element, 0, 0, 10000)
+                -- Fora da tela o objeto espera junto do dono. A 10 mil metros ele saía do stream e, na volta da câmera,
+                -- arma, celular e cabelo eram remontados.
+                local now = getTickCount()
+                if not data.prevOutOfScreen or now >= data.nextOffscreen then
+                    setPosition(element, getElementPosition(ped))
                     data.prevOutOfScreen = true
+                    data.nextOffscreen = now + 300
                 end
             end
         end

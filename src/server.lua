@@ -62,6 +62,10 @@ end
 function setPositionOffset(element, x, y, z)
     assert(isElement(element), "Expected element at argument 1, got "..type(element))
 
+    if not CACHE[element] then
+        return false
+    end
+
     CACHE[element][4] = x or 0
     CACHE[element][5] = y or 0
     CACHE[element][6] = z or 0
@@ -71,6 +75,10 @@ end
 
 function setRotationOffset(element, x, y, z)
     assert(isElement(element), "Expected element at argument 1, got "..type(element))
+
+    if not CACHE[element] then
+        return false
+    end
 
     CACHE[element][7] = x or 0
     CACHE[element][8] = y or 0
@@ -83,6 +91,10 @@ function setPed(element, ped)
     assert(isElement(element), "Expected element at argument 1, got "..type(element))
     assert(isElement(ped), "Expected element at argument 2, got "..type(ped))
 
+    if not CACHE[element] then
+        return false
+    end
+
     CACHE[element][2] = ped
 
     return triggerClientEvent(root, "pAttach:setPed", resourceRoot, element, ped)
@@ -90,6 +102,10 @@ end
 
 function setBone(element, boneid)
     assert(isElement(element), "Expected element at argument 1, got "..type(element))
+
+    if not CACHE[element] then
+        return false
+    end
 
     CACHE[element][3] = boneid
 
@@ -124,6 +140,9 @@ function setDetails(element, ped, boneid, ox, oy, oz, rx, ry, rz)
     assert(isElement(element), "Expected element at argument 1, got "..type(element))
     
     local details = getDetails(element)
+    if not details then
+        return false
+    end
 
     CACHE[element] = {
         element,
